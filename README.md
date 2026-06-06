@@ -30,7 +30,7 @@ flowchart LR
 
 ## Prerequisites
 
-- [ESP-IDF v5.2.x](https://docs.espressif.com/projects/esp-idf/en/v5.2.3/esp32s3/get-started/)
+- [ESP-IDF v5.4](https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32s3/get-started/) (recommended) or [v5.2.x](https://docs.espressif.com/projects/esp-idf/en/v5.2.3/esp32s3/get-started/)
 - [AOSL](https://github.com/AgoraIO-Community/aosl) source tree checked out at `../aosl` (sibling of this repo)
 - [Agora Account](https://console.agora.io) with Signaling enabled
 - [Atem](https://github.com/Agora-Build/Atem) CLI for token generation

@@ -25,6 +25,13 @@ if(DEFINED RTSA_SDK_LIB AND EXISTS "${RTSA_SDK_LIB}")
         "${RTSA_SDK_LIB}"
         "$<TARGET_FILE:__idf_aosl>"
         "$<TARGET_FILE:__idf_lwip>"
+        # The packaged SDK localizes its bundled mbedtls symbols (to avoid
+        # colliding with ESP-IDF's WPA-supplicant mbedtls), but still has an
+        # unresolved cross-object reference to mbedtls_strerror.  That symbol
+        # must come from ESP-IDF's libmbedcrypto.a — which is scanned earlier
+        # in the left-to-right link line, so include it in this group to let
+        # the SDK resolve it.  Requires CONFIG_MBEDTLS_ERROR_STRINGS=y.
+        "$<TARGET_FILE:mbedcrypto>"
         -Wl,--end-group
     )
     message(STATUS "rtsa_transport: linking ${RTSA_SDK_LIB}")

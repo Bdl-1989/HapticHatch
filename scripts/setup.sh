@@ -2,13 +2,15 @@
 # setup.sh — bootstrap the HapticHatch development environment
 #
 # Clones and installs:
-#   ../esp-idf   v5.2.3  (ESP-IDF, required)
-#   ../esp-adf   v2.7    (ESP-ADF, optional)
+#   ../esp-idf   v5.4    (default; v5.2.3 also supported, see --idf-version)
+#   ../esp-adf   v2.8    (ESP-ADF, optional; v2.8 pairs with IDF v5.4 / v5.5)
 #   ../aosl      master  (Agora OS Abstraction Layer, required)
 #
 # Usage:
-#   ./scripts/setup.sh           # IDF + AOSL only
-#   ./scripts/setup.sh --with-adf  # also install ESP-ADF
+#   ./scripts/setup.sh                             # default: IDF v5.4 + AOSL
+#   ./scripts/setup.sh --with-adf                  # also install ESP-ADF v2.8
+#   ./scripts/setup.sh --idf-version v5.2.3        # pin a specific IDF tag
+#   ./scripts/setup.sh --with-adf --adf-version v2.7  # pin ADF version
 
 set -euo pipefail
 
@@ -20,12 +22,20 @@ IDF_DIR="$DEPS_DIR/esp-idf"
 ADF_DIR="$DEPS_DIR/esp-adf"
 AOSL_DIR="$DEPS_DIR/aosl"
 
-IDF_VERSION="v5.2.3"
-ADF_VERSION="v2.7"
+IDF_VERSION="v5.4"
+ADF_VERSION="v2.8"
 
 WITH_ADF=0
-for arg in "$@"; do
-  [[ "$arg" == "--with-adf" ]] && WITH_ADF=1
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --with-adf)        WITH_ADF=1 ;;
+    --idf-version)     IDF_VERSION="$2"; shift ;;
+    --idf-version=*)   IDF_VERSION="${1#*=}" ;;
+    --adf-version)     ADF_VERSION="$2"; shift ;;
+    --adf-version=*)   ADF_VERSION="${1#*=}" ;;
+    *)                 echo "Unknown arg: $1" >&2; exit 1 ;;
+  esac
+  shift
 done
 
 info()  { echo "[setup] $*"; }

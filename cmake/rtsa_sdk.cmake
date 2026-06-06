@@ -11,7 +11,7 @@
 include(FetchContent)
 
 set(RTSA_SDK_URL
-    "https://download.agora.io/rtsasdk/release/Agora-RTSALite-SRmRcAcAj-xtensa_lx7-freertos-gnu-551-esp32s3-v1.10.0-20260404_134349-1111.tgz"
+    "https://artifacts.agora.build/rtsa/v1/Agora-RTSALite-SRmRcAuAcAjCF-xtensa-rtos-gnu-551-esp32s3-v1.10.0-20260605_224748-.tgz"
     CACHE STRING "URL of the Agora RTSA SDK tarball" FORCE
 )
 
@@ -36,7 +36,7 @@ set(RTSA_SDK_DIR         "${rtsa_sdk_SOURCE_DIR}/agora_sdk"
     CACHE PATH     "Agora RTSA SDK root directory" FORCE)
 set(RTSA_SDK_INCLUDE_DIR "${RTSA_SDK_DIR}/include"
     CACHE PATH     "Agora RTSA SDK include directory" FORCE)
-set(RTSA_SDK_LIB         "${RTSA_SDK_DIR}/lib/xtensa_lx7/libagora-rtc-sdk.a"
+set(RTSA_SDK_LIB         "${RTSA_SDK_DIR}/lib/xtensa/libagora-rtc-sdk.a"
     CACHE FILEPATH "Agora RTSA SDK static library" FORCE)
 
 message(STATUS "RTSA_SDK_DIR:         ${RTSA_SDK_DIR}")

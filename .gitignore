@@ -18,3 +18,5 @@ managed_components/
 components/**/test/build/
 components/**/test/sdkconfig
 components/**/test/sdkconfig.old
+logs/
+io.agora.rtc_sdk/
